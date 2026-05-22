@@ -1,0 +1,45 @@
+# Dependencies
+node_modules/
+.pnp/
+.pnp.js
+
+# Build output
+target/
+dist/
+build/
+*.class
+*.jar
+*.war
+
+# IDE
+.idea/
+*.iml
+*.iws
+*.ipr
+.vscode/
+.settings/
+.project
+.classpath
+bin/
+
+# OS
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+
+# Environment
+.env.local
+.env.production.local
+
+# Logs
+*.log
+npm-debug.log*
+
+# Temporary
+*.bak
+*.tmp
+*.temp
+
+# Uploads (local file storage)
+uploads/

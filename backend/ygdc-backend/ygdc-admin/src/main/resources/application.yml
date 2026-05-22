@@ -1,0 +1,59 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: ygdc-backend
+
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    url: jdbc:postgresql://localhost:5432/ygdc
+    username: ygdc
+    password: ygdc123
+    hikari:
+      maximum-pool-size: 20
+
+  sql:
+    init:
+      mode: never
+
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      timeout: 3000ms
+
+  servlet:
+    multipart:
+      max-file-size: 2GB
+      max-request-size: 2GB
+
+mybatis-plus:
+  mapper-locations: classpath*:/mapper/**/*.xml
+  type-aliases-package: com.ygdc.modules.*.entity
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    db-config:
+      id-type: auto
+      logic-delete-field: deleted
+
+ygdc:
+  jwt:
+    secret: YunGuiPlateauDataCenter2024SecretKeyForJWTTokenChangeInProduction
+    expiration: 86400000
+
+minio:
+  enabled: false
+  endpoint: http://localhost:9000
+  access-key: minioadmin
+  secret-key: minioadmin
+  bucket: ygdc
+
+file:
+  upload-dir: ./uploads
+
+springdoc:
+  swagger-ui:
+    path: /swagger
